@@ -1,6 +1,7 @@
 package org.ecommerce.productcatalogservice.services;
 
 import org.ecommerce.productcatalogservice.controllers.dtos.FakeStoreProductDto;
+import org.ecommerce.productcatalogservice.exceptions.ProductNotFoundException;
 import org.ecommerce.productcatalogservice.models.Category;
 import org.ecommerce.productcatalogservice.models.Product;
 import org.springframework.http.ResponseEntity;
@@ -33,12 +34,16 @@ public class FakeStoreProductService implements IProductService{
     }
 
     @Override
-    public Product getSingleProduct(Long productId) {
+    public Product getSingleProduct(Long productId) throws ProductNotFoundException {
         ResponseEntity<FakeStoreProductDto>
                 responseEntity = restTemplate.getForEntity(
                         "https://fakestoreapi.com/products/" + productId,
                         FakeStoreProductDto.class);
         FakeStoreProductDto fakeStoreProductDto = responseEntity.getBody();
+
+        if(fakeStoreProductDto == null){
+            throw new ProductNotFoundException(productId);
+        }
         
         return convertFromFakeStoreProductDtoToProduct(fakeStoreProductDto);
     }
@@ -54,9 +59,7 @@ public class FakeStoreProductService implements IProductService{
     }
     
     public Product convertFromFakeStoreProductDtoToProduct(FakeStoreProductDto fakeStoreProductDto){
-        if(fakeStoreProductDto == null){
-            return null;
-        }
+
         Product product = new Product();
         product.setTitle(fakeStoreProductDto.getTitle());
         product.setId(fakeStoreProductDto.getId());

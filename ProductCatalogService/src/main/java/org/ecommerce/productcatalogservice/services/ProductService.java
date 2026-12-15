@@ -5,7 +5,7 @@ import org.ecommerce.productcatalogservice.models.Product;
 
 import java.util.List;
 
-public interface IProductService {
+public interface ProductService {
     List<Product> getAllProducts();
 
     Product getSingleProduct(Long productId) throws ProductNotFoundException;

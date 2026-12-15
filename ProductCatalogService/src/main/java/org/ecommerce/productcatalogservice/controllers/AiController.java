@@ -1,21 +1,16 @@
 package org.ecommerce.productcatalogservice.controllers;
 
-import lombok.Getter;
-import lombok.Setter;
 import org.ecommerce.productcatalogservice.controllers.dtos.AiPromptRequest;
-import org.ecommerce.productcatalogservice.services.GroqService;
-import org.ecommerce.productcatalogservice.services.IAiService;
-import org.ecommerce.productcatalogservice.services.IProductAiDescriptionService;
-import org.ecommerce.productcatalogservice.services.IProductService;
+import org.ecommerce.productcatalogservice.services.AiService;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/ai")
 public class AiController {
 
-    private IAiService aiService;
+    private AiService aiService;
 
-    public AiController(IAiService aiService) {
+    public AiController(AiService aiService) {
         this.aiService = aiService;
     }
 

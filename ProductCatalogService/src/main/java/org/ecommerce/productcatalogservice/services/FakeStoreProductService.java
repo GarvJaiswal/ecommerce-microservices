@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
-public class FakeStoreProductService implements IProductService{
+public class FakeStoreProductService implements ProductService {
     private RestTemplate restTemplate;
 
     public FakeStoreProductService(RestTemplate restTemplate) {

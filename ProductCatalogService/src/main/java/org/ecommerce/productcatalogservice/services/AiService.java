@@ -1,5 +1,5 @@
 package org.ecommerce.productcatalogservice.services;
 
-public interface IAiService {
+public interface AiService {
     String generateResponse(String prompt);
 }

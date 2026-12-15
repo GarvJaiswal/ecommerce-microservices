@@ -4,10 +4,8 @@ import lombok.Getter;
 import lombok.Setter;
 import org.ecommerce.productcatalogservice.exceptions.ProductNotFoundException;
 import org.ecommerce.productcatalogservice.models.Product;
-import org.ecommerce.productcatalogservice.services.IProductAiDescriptionService;
-import org.ecommerce.productcatalogservice.services.IProductService;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
+import org.ecommerce.productcatalogservice.services.ProductAiDescriptionService;
+import org.ecommerce.productcatalogservice.services.ProductService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -17,10 +15,10 @@ import java.util.List;
 @RestController
 @RequestMapping("/products")
 public class ProductController {
-    IProductService productService;
-    IProductAiDescriptionService productAiDescriptionService;
+    ProductService productService;
+    ProductAiDescriptionService productAiDescriptionService;
 
-    public ProductController(IProductService productService, IProductAiDescriptionService productAiDescriptionService) {
+    public ProductController(ProductService productService, ProductAiDescriptionService productAiDescriptionService) {
         this.productService = productService;
         this.productAiDescriptionService = productAiDescriptionService;
     }
@@ -61,7 +59,7 @@ public class ProductController {
     // localhost:8080/products
     @PostMapping()
     public Product createProduct(@RequestBody Product product) {
-        return null;
+        return productService.createProduct(product);
     }
 
     @PutMapping("/{id}")

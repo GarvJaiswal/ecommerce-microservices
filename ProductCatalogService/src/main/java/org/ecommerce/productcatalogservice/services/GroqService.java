@@ -11,7 +11,7 @@ import org.springframework.web.client.RestTemplate;
 import java.util.List;
 
 @Service
-public class GroqService implements IAiService {
+public class GroqService implements AiService {
 
     private RestTemplate restTemplate;
 

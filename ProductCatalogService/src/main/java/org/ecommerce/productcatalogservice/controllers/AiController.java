@@ -1,17 +1,22 @@
 package org.ecommerce.productcatalogservice.controllers;
 
+import lombok.Getter;
+import lombok.Setter;
 import org.ecommerce.productcatalogservice.controllers.dtos.AiPromptRequest;
 import org.ecommerce.productcatalogservice.services.GroqService;
+import org.ecommerce.productcatalogservice.services.IAiService;
+import org.ecommerce.productcatalogservice.services.IProductAiDescriptionService;
+import org.ecommerce.productcatalogservice.services.IProductService;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/ai")
 public class AiController {
 
-    private final GroqService groqService;
+    private IAiService aiService;
 
-    public AiController(GroqService groqService) {
-        this.groqService = groqService;
+    public AiController(IAiService aiService) {
+        this.aiService = aiService;
     }
 
     @PostMapping("/ask")
@@ -20,7 +25,7 @@ public class AiController {
 //        {
 //            "prompt": "Suggest a description for a laptop"
 //        }
-        return groqService.generateResponse(request.getPrompt());
+        return aiService.generateResponse(request.getPrompt());
     }
 
 }

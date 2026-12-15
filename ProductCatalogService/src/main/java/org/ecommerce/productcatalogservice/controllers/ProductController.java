@@ -4,6 +4,7 @@ import lombok.Getter;
 import lombok.Setter;
 import org.ecommerce.productcatalogservice.exceptions.ProductNotFoundException;
 import org.ecommerce.productcatalogservice.models.Product;
+import org.ecommerce.productcatalogservice.services.IProductAiDescriptionService;
 import org.ecommerce.productcatalogservice.services.IProductService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -17,10 +18,16 @@ import java.util.List;
 @RequestMapping("/products")
 public class ProductController {
     IProductService productService;
+    IProductAiDescriptionService productAiDescriptionService;
 
-    public ProductController(IProductService productService) {
+    public ProductController(IProductService productService, IProductAiDescriptionService productAiDescriptionService) {
         this.productService = productService;
+        this.productAiDescriptionService = productAiDescriptionService;
     }
+//
+//    public ProductController(IProductService productService) {
+//        this.productService = productService;
+//    }
 
     @GetMapping("{id}")
     public Product getSingleProduct(@PathVariable("id") Long productId) throws ProductNotFoundException {
@@ -60,5 +67,15 @@ public class ProductController {
     @PutMapping("/{id}")
     public Product replaceProduct(@PathVariable("id") Long productId, @RequestBody Product product) {
         return null;
+    }
+
+    @GetMapping("/{id}/ai-description")
+    public String getAiDescription(@PathVariable("id") Long productId) throws ProductNotFoundException {
+        return productAiDescriptionService.generateProductDescription(productId);
+    }
+
+    @GetMapping("/{id}/{prompt}")
+    public String getAiDescription(@PathVariable("id") Long productId,@PathVariable("prompt") String prompt) throws ProductNotFoundException {
+        return productAiDescriptionService.generateProductDescription(productId,prompt);
     }
 }

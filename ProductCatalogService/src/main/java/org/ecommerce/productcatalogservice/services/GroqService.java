@@ -11,7 +11,7 @@ import org.springframework.web.client.RestTemplate;
 import java.util.List;
 
 @Service
-public class GroqService {
+public class GroqService implements IAiService {
 
     private RestTemplate restTemplate;
 
@@ -28,6 +28,7 @@ public class GroqService {
         this.restTemplate = restTemplate;
     }
 
+    @Override
     public String generateResponse(String prompt) {
         /*
         * What are HttpHeaders and HttpEntity?

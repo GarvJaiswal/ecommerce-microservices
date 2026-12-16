@@ -14,7 +14,6 @@
           <entry name="$MAVEN_REPOSITORY$/org/springframework/boot/spring-boot-configuration-processor/4.1.2/spring-boot-configuration-processor-4.1.2.jar" />
         </processorPath>
         <module name="ProductCatalogService" />
-        <module name="ecommerce-microservices" />
       </profile>
       <profile name="Annotation profile for UserAuthenticationService" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
@@ -27,6 +26,9 @@
         <module name="UserAuthenticationService" />
       </profile>
     </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="ecommerce-microservices" target="21" />
+    </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">

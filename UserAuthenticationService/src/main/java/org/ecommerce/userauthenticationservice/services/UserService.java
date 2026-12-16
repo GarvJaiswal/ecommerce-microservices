@@ -1,14 +1,13 @@
 package org.ecommerce.userauthenticationservice.services;
 
-import org.ecommerce.userauthenticationservice.controllers.dtos.LoginRequestDto;
-import org.ecommerce.userauthenticationservice.controllers.dtos.SignUpRequestDto;
-import org.ecommerce.userauthenticationservice.controllers.dtos.TokenDto;
-import org.ecommerce.userauthenticationservice.controllers.dtos.UserDto;
+import org.ecommerce.userauthenticationservice.models.Token;
+import org.ecommerce.userauthenticationservice.models.User;
+
 
 public interface UserService {
-    UserDto signUp(SignUpRequestDto requestDto);
+    User signUp(String name, String email, String password);
 
-    TokenDto login(LoginRequestDto requestDto);
+    Token login(String email, String password);
 
-    UserDto validate(String tokenValue);
+    User validateToken(String tokenValue);
 }

@@ -1,23 +1,50 @@
 package org.ecommerce.userauthenticationservice.services;
 
-import org.ecommerce.userauthenticationservice.controllers.dtos.LoginRequestDto;
-import org.ecommerce.userauthenticationservice.controllers.dtos.SignUpRequestDto;
-import org.ecommerce.userauthenticationservice.controllers.dtos.TokenDto;
-import org.ecommerce.userauthenticationservice.controllers.dtos.UserDto;
+import org.ecommerce.userauthenticationservice.models.Token;
+import org.ecommerce.userauthenticationservice.models.User;
+import org.ecommerce.userauthenticationservice.repositories.UserRepository;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
+@Service
 public class UserServiceImpl implements UserService {
+    private UserRepository userRepository;
+    private BCryptPasswordEncoder bCryptPasswordEncoder;
+
+    public UserServiceImpl(UserRepository userRepository,
+                           BCryptPasswordEncoder bCryptPasswordEncoder) {
+        this.userRepository = userRepository;
+        this.bCryptPasswordEncoder = bCryptPasswordEncoder;
+    }
+
     @Override
-    public UserDto signUp(SignUpRequestDto requestDto) {
+    public User signUp(String name, String email, String password) {
+        //Check if there's already a user with the email or not.
+        Optional<User> optionalUser = userRepository.findByEmail(email);
+
+        if (optionalUser.isPresent()) {
+            //redirect to the login page.
+            return optionalUser.get();
+        }
+
+        User user = new User();
+        user.setName(name);
+        user.setEmail(email);
+        // User BCryptPasswordEncoder to encode the password.
+        user.setPassword(bCryptPasswordEncoder.encode(password));
+
+        return userRepository.save(user);
+    }
+
+    @Override
+    public Token login(String email, String password) {
         return null;
     }
 
     @Override
-    public TokenDto login(LoginRequestDto requestDto) {
-        return null;
-    }
-
-    @Override
-    public UserDto validate(String tokenValue) {
+    public User validateToken(String tokenValue) {
         return null;
     }
 }

@@ -10,7 +10,7 @@ import java.util.Date;
 
 @Getter
 @Setter
-@Entity
+@Entity(name = "tokens")
 public class Token extends BaseModel {
     private String tokenValue;
     @ManyToOne

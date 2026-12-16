@@ -1,13 +1,13 @@
-package org.ecommerce.ecommercemicroservices;
+package org.ecommerce.userauthenticationservice;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class EcommerceMicroservicesApplication {
+public class UserAuthenticationServiceApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(EcommerceMicroservicesApplication.class, args);
+        SpringApplication.run(UserAuthenticationServiceApplication.class, args);
     }
 
 }

@@ -4,6 +4,9 @@ import org.ecommerce.userauthenticationservice.controllers.dtos.LoginRequestDto;
 import org.ecommerce.userauthenticationservice.controllers.dtos.SignUpRequestDto;
 import org.ecommerce.userauthenticationservice.controllers.dtos.TokenDto;
 import org.ecommerce.userauthenticationservice.controllers.dtos.UserDto;
+import org.ecommerce.userauthenticationservice.exceptions.InvalidTokenException;
+import org.ecommerce.userauthenticationservice.exceptions.PasswordMismatchException;
+import org.ecommerce.userauthenticationservice.models.Token;
 import org.ecommerce.userauthenticationservice.models.User;
 import org.ecommerce.userauthenticationservice.services.UserService;
 import org.springframework.web.bind.annotation.*;
@@ -29,13 +32,17 @@ public class UserController {
     }
 
     @PostMapping("/login")
-    public TokenDto login(@RequestBody LoginRequestDto requestDto) {
-        return null;
+    public TokenDto login(@RequestBody LoginRequestDto requestDto) throws PasswordMismatchException {
+        Token token = userService.login(requestDto.getEmail(), requestDto.getPassword());
+
+        return TokenDto.from(token);
     }
 
     @GetMapping("/validate/{tokenValue}")
-    public UserDto validateToken(@PathVariable("tokenValue") String tokenValue) {
-        return null;
+    public UserDto validateToken(@PathVariable("tokenValue") String tokenValue) throws InvalidTokenException {
+        User user = userService.validateToken(tokenValue);
+
+        return UserDto.from(user);
     }
 
     //TODO

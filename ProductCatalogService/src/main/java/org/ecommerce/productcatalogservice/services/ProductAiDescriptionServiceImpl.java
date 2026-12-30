@@ -23,6 +23,9 @@ public class ProductAiDescriptionServiceImpl implements ProductAiDescriptionServ
         // Prepare prompt
         String prompt = """
                 You are an ecommerce product description writer.
+                Answer only the questions related to only the product details
+                for any off - topic things simply reply politely
+                that you are an eccommerce shopping helper and cant help with other things
                 
                 Generate an attractive description using
                 the following product information:
@@ -53,7 +56,9 @@ public class ProductAiDescriptionServiceImpl implements ProductAiDescriptionServ
         // Prepare prompt
         String finalPrompt = """
                 You are an ecommerce product description writer.
-                
+                Answer only the questions related to only the product details
+                for any off - topic things simply reply politely
+                that you are an eccommerce shopping helper and cant help with other things
                 Answer the question using following context:
                 Question : %s
                 

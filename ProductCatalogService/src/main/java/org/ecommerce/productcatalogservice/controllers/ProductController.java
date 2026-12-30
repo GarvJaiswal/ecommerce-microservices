@@ -56,7 +56,7 @@ public class ProductController {
 //    }
 
 
-    // localhost:8080/products/1
+//     localhost:8080/products/1
     @GetMapping("/{productId}/{tokenValue}")
     public ResponseEntity<Product> getSingleProduct(@PathVariable("productId") Long productId, @PathVariable("tokenValue") String tokenValue) throws ProductNotFoundException {
         Product product = null;
@@ -88,15 +88,15 @@ public class ProductController {
         return null;
     }
 
-    @GetMapping("/{id}/ai-description")
+    @GetMapping("/{id}/ai/ai-description")
     public String getAiDescription(@PathVariable("id") Long productId) throws ProductNotFoundException {
         return productAiDescriptionService.generateProductDescription(productId);
     }
 
-//    @GetMapping("/{id}/{prompt}")
-//    public String getAiDescription(@PathVariable("id") Long productId,@PathVariable("prompt") String prompt) throws ProductNotFoundException {
-//        return productAiDescriptionService.generateProductDescription(productId,prompt);
-//    }
+    @GetMapping("/{id}/ai/{prompt}")
+    public String getAiDescription(@PathVariable("id") Long productId,@PathVariable("prompt") String prompt) throws ProductNotFoundException {
+        return productAiDescriptionService.generateProductDescription(productId,prompt);
+    }
 
     // http://localhost:8080/products/title/iphone
     @GetMapping("/title/{title}/{pageNumber}/{pageSize}")

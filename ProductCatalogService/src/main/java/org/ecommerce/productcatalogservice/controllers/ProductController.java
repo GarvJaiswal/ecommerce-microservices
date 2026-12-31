@@ -72,6 +72,20 @@ public class ProductController {
         // HTTPStatus Code - 200, 404, 403, 500, 429, ....
     }
 
+    @GetMapping("/{productId}")
+    public ResponseEntity<Product> getSingleProduct(@PathVariable("productId") Long productId) throws ProductNotFoundException {
+        Product product = null;
+        ResponseEntity<Product> responseEntity = null;
+
+        product = productService.getSingleProduct(productId);
+        responseEntity = new ResponseEntity<>(product, HttpStatus.OK);
+
+        return responseEntity;
+        // HTTPStatus Code - 200, 404, 403, 500, 429, ....
+    }
+
+
+
     @GetMapping()
     public List<Product> getAllProducts(){
         return productService.getAllProducts();
